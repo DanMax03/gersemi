@@ -114,10 +114,6 @@ class ArgumentAwareCommandInvocationDumper(BaseCommandInvocationDumper):
         return "\n".join(map(self.visit, tree.children))
 
     def _format_non_option(self, tree):
-        result = self._try_to_format_into_single_line(tree.children)
-        if result is not None:
-            return result
-
         keyword, *values = tree.children
         keyword_as_value = get_value(keyword, None)
 
