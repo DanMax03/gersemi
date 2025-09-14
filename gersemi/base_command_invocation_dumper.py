@@ -51,7 +51,7 @@ class BaseCommandInvocationDumper(BaseDumper):
                 return result
 
         with self.select_expansion_strategy():
-            if isinstance(self.indent_type, Spaces) and len(begin) == self.indent_type:
+            if isinstance(self.indent_type, Spaces) and len(begin) <= self.indent_type:
                 return self.format_command_with_short_name(begin, arguments, end)
             return self._format_command_with_long_name(begin, arguments, end)
 
