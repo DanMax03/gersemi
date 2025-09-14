@@ -34,7 +34,7 @@ class BaseCommandInvocationDumper(BaseDumper):
             self.list_expansion == ListExpansion.FavourExpansion
             and not self._inhibit_favour_expansion
         ):
-            return all(size < 2 for size in group_sizes)
+            return False
         return all(size <= 4 for size in group_sizes)
 
     def format_command(self, tree):
